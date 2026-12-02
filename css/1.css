@@ -1,0 +1,322 @@
+:root {
+    /* Cores Principais */
+    --bg-primary: #1B2A3E;
+    --brand-primary: #22364E;
+    --brand-hover: #162436;
+    --accent-link: #1D63B8;
+  
+    /* Superfícies e Bordas */
+    --surface-card: #FFFFFF;
+    --border-input: #D9D9D9;
+    --border-focus: #1D63B8;
+  
+    /* Tipografia */
+    --text-heading: #22364E;
+    --text-label: #333333;
+    --text-placeholder: #8C8C8C;
+    --text-on-dark: #FFFFFF;
+  
+    /* Sombras */
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Base e Fundo Principal */
+  body.vt-body {
+    background-color: var(--bg-primary);
+    color: var(--text-label);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+  }
+  
+  /* Barra de Navegação */
+  .vt-navbar {
+    background-color: var(--brand-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+  
+  .vt-brand {
+    color: var(--text-on-dark);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  
+  .vt-badge-role {
+    background-color: var(--bg-primary);
+    color: var(--text-on-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .vt-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .vt-navbar .nav-link:hover,
+  .vt-navbar .nav-link.active {
+    color: var(--text-on-dark);
+    background-color: var(--brand-hover);
+  }
+  
+  .vt-search-group {
+    max-width: 240px;
+  }
+  
+  .vt-search-addon {
+    background-color: var(--surface-card);
+    border-color: var(--border-input);
+    color: var(--text-placeholder);
+  }
+  
+  .vt-btn-outline {
+    color: var(--text-on-dark);
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: transparent;
+  }
+  
+  .vt-btn-outline:hover,
+  .vt-btn-outline:focus {
+    color: var(--text-on-dark);
+    background-color: var(--brand-hover);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .vt-dropdown {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-input);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .vt-dropdown .dropdown-item {
+    color: var(--text-label);
+    font-size: 0.92rem;
+  }
+  
+  .vt-dropdown .dropdown-item:hover {
+    background-color: #f2f5f9;
+    color: var(--text-heading);
+  }
+  
+  /* Cabeçalho do Gestor */
+  .vt-header-card {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .vt-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  
+  .vt-page-title {
+    color: var(--text-on-dark);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  
+  .vt-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.98rem;
+    max-width: 68ch;
+  }
+  
+  .vt-status-box {
+    background-color: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 0.65rem 0.95rem;
+  }
+  
+  .vt-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2ecc71;
+    display: inline-block;
+  }
+  
+  .vt-status-label {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  
+  .vt-status-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-on-dark);
+  }
+  
+  /* Cartões (KPIs e Módulos) */
+  .vt-card {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(27, 42, 62, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .vt-module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+  }
+  
+  .vt-kpi-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-label);
+  }
+  
+  .vt-kpi-number {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+  
+  .vt-kpi-meta {
+    font-size: 0.82rem;
+    color: var(--text-placeholder);
+  }
+  
+  .vt-icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: rgba(34, 54, 78, 0.08);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+  }
+  
+  .vt-section-title {
+    color: var(--text-on-dark);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  
+  .vt-counter-text {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+  }
+  
+  .vt-module-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+  
+  .vt-card-title {
+    color: var(--text-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  
+  .vt-card-text {
+    color: var(--text-label);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  
+  .vt-card-footer {
+    border-top: 1px solid var(--border-input);
+  }
+  
+  /* Botões e Links */
+  .vt-btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    font-weight: 600;
+    padding: 0.48rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .vt-btn-primary:hover,
+  .vt-btn-primary:focus {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: var(--text-on-dark);
+  }
+  
+  .vt-link {
+    color: var(--accent-link);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  
+  .vt-link:hover,
+  .vt-link:focus {
+    color: var(--brand-hover);
+    text-decoration: underline;
+  }
+  
+  /* Formulários e Modais */
+  .vt-label {
+    color: var(--text-label);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  .vt-input {
+    border-color: var(--border-input);
+    color: var(--text-label);
+  }
+  
+  .vt-input::placeholder {
+    color: var(--text-placeholder);
+  }
+  
+  .vt-input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+  }
+  
+  .vt-modal {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: none;
+  }
+  
+  .vt-empty-icon {
+    font-size: 2rem;
+    color: var(--text-heading);
+  }
+  
+  /* Toast */
+  .vt-toast-wrapper {
+    z-index: 1080;
+  }
+  
+  .vt-toast {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+  }

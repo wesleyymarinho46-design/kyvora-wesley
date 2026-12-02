@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyvora — Relatório de Cronograma de Manutenção</title>
+  <!-- Bootstrap v5.0.2 CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Bootstrap Icons (CDN opcional para ícones limpos) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+  <!-- Estilos Customizados Kyvora -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-kyvora-app">
+
+  <!-- Barra de Navegação Superior (Oculta na impressão) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-kyvora-primary shadow-sm no-print">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="menugestor.html">
+        <span class="kyvora-logo-badge me-2">K</span>
+        <span>KYVORA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKyvora" aria-controls="navbarKyvora" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarKyvora">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="menugestor.html">Painel do Gestor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Cronograma de Manutenção</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center text-white small">
+          <i class="bi bi-building me-2"></i>
+          <span>Unidade Educacional: <strong>Campus Norte - Lab. TI</strong></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Barra de Filtros e Ações de Impressão (Oculta na impressão) -->
+  <section class="container my-4 no-print">
+    <div class="card kyvora-filter-card border-0">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+          <div>
+            <h1 class="h5 fw-bold kyvora-heading mb-1">Emissão de Relatório — Cronograma de Manutenção</h1>
+            <p class="text-muted small mb-0">Filtre o período desejado e gere a folha limpa para impressão ou exportação em PDF.</p>
+          </div>
+          <div class="mt-2 mt-md-0">
+            <a href="menugestor.html" class="btn btn-outline-secondary btn-sm me-2">
+              <i class="bi bi-arrow-left me-1"></i> Voltar
+            </a>
+            <button type="button" id="btnImprimir" class="btn btn-kyvora-primary btn-sm px-3">
+              <i class="bi bi-printer me-1"></i> Imprimir Relatório
+            </button>
+          </div>
+        </div>
+
+        <hr class="my-3">
+
+        <form id="formFiltroCronograma" class="row g-3 align-items-end">
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="dataInicio" class="form-label kyvora-label small fw-bold">Data Inicial</label>
+            <input type="date" class="form-control form-control-sm kyvora-input" id="dataInicio" value="2026-12-01">
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="dataFim" class="form-label kyvora-label small fw-bold">Data Final</label>
+            <input type="date" class="form-control form-control-sm kyvora-input" id="dataFim" value="2026-12-31">
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="filtroTipo" class="form-label kyvora-label small fw-bold">Tipo de Manutenção</label>
+            <select id="filtroTipo" class="form-select form-select-sm kyvora-input">
+              <option value="TODOS" selected>Todas (Preventiva e Corretiva)</option>
+              <option value="Preventiva (IA)">Preventiva (Preditiva IA)</option>
+              <option value="Preventiva">Preventiva Programada</option>
+              <option value="Corretiva">Corretiva</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="filtroStatus" class="form-label kyvora-label small fw-bold">Status Operacional</label>
+            <select id="filtroStatus" class="form-select form-select-sm kyvora-input">
+              <option value="TODOS" selected>Todos os Status</option>
+              <option value="Concluída">Concluída</option>
+              <option value="Agendada">Agendada</option>
+              <option value="Crítica">Pendente / Crítica</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLHA LIMPA DO RELATÓRIO (Área principal impressa) -->
+  <main class="container mb-5">
+    <div class="report-sheet mx-auto bg-white" id="areaRelatorio">
+      
+      <!-- Cabeçalho Institucional do Relatório -->
+      <header class="report-header pb-3 mb-4">
+        <div class="row align-items-center">
+          <div class="col-7 d-flex align-items-center">
+            <div class="kyvora-report-mark me-3">K</div>
+            <div>
+              <h2 class="h4 fw-bold kyvora-heading mb-0">KYVORA</h2>
+              <p class="small text-muted mb-0">Gestão Inteligente e Monitoramento Preventivo de Ativos de TI</p>
+            </div>
+          </div>
+          <div class="col-5 text-end">
+            <span class="badge kyvora-badge-doc mb-1">RELATÓRIO OFICIAL</span>
+            <p class="small mb-0 text-dark"><strong>Código:</strong> RELT-CM-2026/12</p>
+            <p class="small mb-0 text-muted">Emissão: <span id="dataEmissao">--/--/----</span></p>
+          </div>
+        </div>
+
+        <div class="report-meta-box mt-3 p-3">
+          <div class="row g-2 small">
+            <div class="col-md-6">
+              <strong>Unidade Educacional:</strong> Campus Norte — Laboratórios de Informática
+            </div>
+            <div class="col-md-6 text-md-end">
+              <strong>Período Selecionado:</strong> <span id="periodoTexto">01/12/2026 a 31/12/2026</span>
+            </div>
+            <div class="col-md-6">
+              <strong>Responsável Técnico:</strong> Coordenação de Infraestrutura e Suporte TI
+            </div>
+            <div class="col-md-6 text-md-end">
+              <strong>Filtro Aplicado:</strong> <span id="filtroTexto">Todas as Manutenções</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Resumo Executivo de Indicadores (KPIs do Período) -->
+      <section class="mb-4">
+        <h3 class="h6 fw-bold text-uppercase kyvora-section-title mb-3">1. Resumo Operacional do Parque de Máquinas</h3>
+        <div class="row g-2 text-center">
+          <div class="col-3">
+            <div class="report-kpi-box p-2">
+              <span class="d-block small text-muted">Total Agendado</span>
+              <strong class="h5 fw-bold kyvora-heading mb-0" id="kpiTotal">0</strong>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="report-kpi-box p-2">
+              <span class="d-block small text-muted">Preventivas (IA)</span>
+              <strong class="h5 fw-bold text-primary mb-0" id="kpiPreventiva">0</strong>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="report-kpi-box p-2">
+              <span class="d-block small text-muted">Concluídas</span>
+              <strong class="h5 fw-bold text-success mb-0" id="kpiConcluida">0</strong>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="report-kpi-box p-2">
+              <span class="d-block small text-muted">Atenção / Críticas</span>
+              <strong class="h5 fw-bold text-danger mb-0" id="kpiCritica">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabela Principal do Cronograma de Manutenção -->
+      <section class="mb-4">
+        <h3 class="h6 fw-bold text-uppercase kyvora-section-title mb-3">2. Detalhamento do Cronograma por Patrimônio</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle report-table mb-0">
+            <thead>
+              <tr>
+                <th style="width: 10%;">Data</th>
+                <th style="width: 12%;">Patrimônio</th>
+                <th style="width: 18%;">Local / Perfil de Uso</th>
+                <th style="width: 15%;">Tipo</th>
+                <th style="width: 31%;">Diagnóstico Telemetria / Ação Prevista</th>
+                <th style="width: 14%;" class="text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCronogramaBody">
+              <!-- Preenchido dinamicamente via js/script.js -->
+            </tbody>
+          </table>
+        </div>
+        <div id="mensagemVazia" class="alert alert-light border text-center small mt-3 d-none">
+          Nenhum registro de manutenção encontrado para o período e filtros selecionados.
+        </div>
+      </section>
+
+      <!-- Parecer Técnico e Capacidade Operacional -->
+      <section class="mb-4">
+        <h3 class="h6 fw-bold text-uppercase kyvora-section-title mb-2">3. Parecer de Disponibilidade Pedagógica (IA Kyvora)</h3>
+        <div class="report-note-box p-3 small">
+          <p class="mb-1">
+            <strong>Impacto nos Laboratórios:</strong> As manutenções preventivas baseadas em telemetria (temperatura de CPU e saúde S.M.A.R.T. de SSD) evitam indisponibilidade em horários de aula.
+          </p>
+          <p class="mb-0">
+            <strong>Homologação por Perfil:</strong> Estações sinalizadas como <em>Operantes</em> mantêm requisitos homologados para <strong>Desenvolvimento de Software</strong> (IDEs/Containers) e <strong>Design Gráfico</strong> (Renderização 2D/3D).
+          </p>
+        </div>
+      </section>
+
+      <!-- Rodapé de Assinaturas da Folha de Relatório -->
+      <footer class="report-footer pt-4 mt-5">
+        <div class="row text-center small">
+          <div class="col-6">
+            <div class="signature-line mx-auto mb-1"></div>
+            <p class="fw-bold mb-0 text-dark">Técnico Responsável — Suporte TI</p>
+            <span class="text-muted">Registro / Matrícula</span>
+          </div>
+          <div class="col-6">
+            <div class="signature-line mx-auto mb-1"></div>
+            <p class="fw-bold mb-0 text-dark">Gestor(a) da Unidade Educacional</p>
+            <span class="text-muted">Visto e Ciência</span>
+          </div>
+        </div>
+        <div class="text-center mt-4 pt-2 border-top small text-muted">
+          Documento gerado pelo sistema <strong>Kyvora</strong> • Monitoramento Preventivo de Ativos de TI
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Bootstrap v5.0.2 Bundle JS -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Script Externo Kyvora -->
+  <script src="js/script.js"></script>
+</body>
+</html>
