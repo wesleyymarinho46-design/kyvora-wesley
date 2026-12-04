@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Tec — Menu do Gestor</title>
+
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons (compatível com Bootstrap 5.0.2) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+  />
+
+  <!-- CSS Externo do Projeto -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="vt-body">
+  <!-- Navbar Superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark vt-navbar">
+    <div class="container-fluid px-3 px-md-4">
+      <a class="navbar-brand vt-brand d-flex align-items-center" href="#dashboard">
+        <i class="bi bi-layers-half me-2"></i>
+        <span>Visual Tec</span>
+        <span class="vt-badge-role ms-2">Gestor</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#vtNavbarContent"
+        aria-controls="vtNavbarContent"
+        aria-expanded="false"
+        aria-label="Alternar navegação"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="vtNavbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#menu-gestor">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cadastros">Cadastros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#relatorios">Relatórios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#seguranca">Segurança</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center flex-wrap">
+          <div class="input-group input-group-sm vt-search-group me-lg-3 mb-2 mb-lg-0">
+            <span class="input-group-text vt-search-addon">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              id="vtSearchInput"
+              class="form-control vt-input"
+              placeholder="Filtrar módulos..."
+              aria-label="Filtrar módulos do menu"
+            />
+          </div>
+
+          <div class="dropdown">
+            <button
+              class="btn btn-sm vt-btn-outline dropdown-toggle"
+              type="button"
+              id="vtGestorMenu"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-badge me-1"></i>
+              Carlos Mendes
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end vt-dropdown" aria-labelledby="vtGestorMenu">
+              <li>
+                <button class="dropdown-item" type="button" data-action="recuperar-senha">
+                  <i class="bi bi-key me-2"></i>Recuperação de Senha
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item" type="button" data-action="novo-cadastro">
+                  <i class="bi bi-person-plus me-2"></i>Novo Cadastro
+                </button>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <button class="dropdown-item text-danger" type="button" id="vtBtnSair">
+                  <i class="bi bi-box-arrow-right me-2"></i>Sair
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container py-4 py-md-5">
+    <!-- Cabeçalho do Menu do Gestor -->
+    <section class="vt-header-card mb-4">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-8 mb-3 mb-lg-0">
+          <p class="vt-kicker mb-1">PAINEL ADMINISTRATIVO</p>
+          <h1 class="vt-page-title mb-2">Menu do Gestor</h1>
+          <p class="vt-subtitle mb-0">
+            Acesse rapidamente os módulos de cadastro, monitoramento operacional e recuperação de acesso da equipe.
+          </p>
+        </div>
+        <div class="col-12 col-lg-4 text-lg-end">
+          <div class="vt-status-box d-inline-flex align-items-center">
+            <span class="vt-status-dot me-2"></span>
+            <div class="text-start">
+              <div class="vt-status-label">Ambiente Ativo</div>
+              <div class="vt-status-value" id="vtCurrentDate">Visual Tec • Produção</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicadores Rápidos (KPIs) -->
+    <section class="row g-3 mb-4" aria-label="Indicadores rápidos">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="vt-card vt-kpi-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <span class="vt-kpi-label">Cadastros Ativos</span>
+              <h2 class="vt-kpi-number mt-1 mb-0">148</h2>
+            </div>
+            <span class="vt-icon-badge">
+              <i class="bi bi-people-fill"></i>
+            </span>
+          </div>
+          <p class="vt-kpi-meta mt-3 mb-0">+12 novos neste mês</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="vt-card vt-kpi-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <span class="vt-kpi-label">Solicitações Pendentes</span>
+              <h2 class="vt-kpi-number mt-1 mb-0">07</h2>
+            </div>
+            <span class="vt-icon-badge">
+              <i class="bi bi-hourglass-split"></i>
+            </span>
+          </div>
+          <p class="vt-kpi-meta mt-3 mb-0">3 aguardando aprovação</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="vt-card vt-kpi-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <span class="vt-kpi-label">Recuperações de Senha</span>
+              <h2 class="vt-kpi-number mt-1 mb-0">03</h2>
+            </div>
+            <span class="vt-icon-badge">
+              <i class="bi bi-shield-lock-fill"></i>
+            </span>
+          </div>
+          <p class="vt-kpi-meta mt-3 mb-0">Últimas 24 horas</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="vt-card vt-kpi-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <span class="vt-kpi-label">Disponibilidade</span>
+              <h2 class="vt-kpi-number mt-1 mb-0">99,9%</h2>
+            </div>
+            <span class="vt-icon-badge">
+              <i class="bi bi-check-circle-fill"></i>
+            </span>
+          </div>
+          <p class="vt-kpi-meta mt-3 mb-0">Todos os serviços operacionais</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Principal de Módulos -->
+    <section aria-label="Módulos do gestor">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="vt-section-title mb-0">Módulos Disponíveis</h2>
+        <span class="vt-counter-text" id="vtModuleCount">6 módulos</span>
+      </div>
+
+      <div class="row g-4" id="vtModulesGrid">
+        <!-- Card 1: Cadastro -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="cadastro usuario cliente equipe registro">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h3 class="vt-card-title">Cadastro de Usuários e Clientes</h3>
+            <p class="vt-card-text flex-grow-1">
+              Cadastre novos colaboradores, clientes e perfis de acesso com permissões definidas pelo gestor.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary"
+                data-module="Cadastro"
+                data-bs-toggle="modal"
+                data-bs-target="#vtCadastroModal"
+              >
+                Novo Cadastro
+              </button>
+              <a href="#listar-cadastros" class="vt-link vt-action-link" data-module="Listar Cadastros">
+                Gerenciar <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2: Dashboard Operacional -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="dashboard painel metricas indicadores resumo">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-speedometer2"></i>
+            </div>
+            <h3 class="vt-card-title">Dashboard Gerencial</h3>
+            <p class="vt-card-text flex-grow-1">
+              Acompanhe métricas consolidadas, produtividade das equipes e andamento das demandas em tempo real.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary vt-select-module"
+                data-module="Dashboard Gerencial"
+              >
+                Abrir Painel
+              </button>
+              <a href="#metricas" class="vt-link vt-action-link" data-module="Métricas Detalhadas">
+                Ver métricas <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3: Recuperação de Senha -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="recuperacao senha redefinir acesso seguranca">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-key-fill"></i>
+            </div>
+            <h3 class="vt-card-title">Recuperação de Senha</h3>
+            <p class="vt-card-text flex-grow-1">
+              Envie links de redefinição, destrave contas bloqueadas e gerencie solicitações de recuperação de senha.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary"
+                data-module="Recuperação de Senha"
+                data-bs-toggle="modal"
+                data-bs-target="#vtRecuperarSenhaModal"
+              >
+                Recuperar Senha
+              </button>
+              <a href="#historico-acesso" class="vt-link vt-action-link" data-module="Histórico de Senhas">
+                Histórico <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4: Permissões e Perfis -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="permissoes perfis cargos acesso funcoes">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3 class="vt-card-title">Perfis e Permissões</h3>
+            <p class="vt-card-text flex-grow-1">
+              Configure níveis de acesso por cargo, valide alterações críticas e audite ações administrativas.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary vt-select-module"
+                data-module="Perfis e Permissões"
+              >
+                Configurar
+              </button>
+              <a href="#auditoria" class="vt-link vt-action-link" data-module="Auditoria de Permissões">
+                Auditoria <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5: Relatórios Gerenciais -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="relatorios exportacao dados planilha pdf">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-file-earmark-bar-graph-fill"></i>
+            </div>
+            <h3 class="vt-card-title">Relatórios Gerenciais</h3>
+            <p class="vt-card-text flex-grow-1">
+              Gere relatórios periódicos de cadastros, atendimentos e movimentações para apoio à tomada de decisão.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary vt-select-module"
+                data-module="Relatórios Gerenciais"
+              >
+                Gerar Relatório
+              </button>
+              <a href="#exportacoes" class="vt-link vt-action-link" data-module="Exportações Recentes">
+                Arquivos <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 6: Configurações do Sistema -->
+        <div class="col-12 col-md-6 col-lg-4 vt-module-col" data-keywords="configuracoes parametros sistema ajustes">
+          <article class="vt-card vt-module-card h-100 d-flex flex-column">
+            <div class="vt-module-icon mb-3">
+              <i class="bi bi-gear-fill"></i>
+            </div>
+            <h3 class="vt-card-title">Configurações do Sistema</h3>
+            <p class="vt-card-text flex-grow-1">
+              Ajuste parâmetros gerais da plataforma Visual Tec, notificações automáticas e políticas de segurança.
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-2 vt-card-footer">
+              <button
+                type="button"
+                class="btn vt-btn-primary vt-select-module"
+                data-module="Configurações do Sistema"
+              >
+                Ajustar
+              </button>
+              <a href="#parametros" class="vt-link vt-action-link" data-module="Parâmetros do Sistema">
+                Parâmetros <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Mensagem quando filtro não encontra módulos -->
+      <div id="vtEmptyState" class="vt-card text-center py-5 mt-4 d-none">
+        <i class="bi bi-search vt-empty-icon mb-2"></i>
+        <h3 class="vt-card-title">Nenhum módulo encontrado</h3>
+        <p class="vt-card-text mb-3">Tente buscar por termos como "cadastro", "senha", "dashboard" ou "relatórios".</p>
+        <button type="button" class="btn vt-btn-primary" id="vtClearFilter">Limpar filtro</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Rápido: Cadastro -->
+  <div
+    class="modal fade"
+    id="vtCadastroModal"
+    tabindex="-1"
+    aria-labelledby="vtCadastroModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content vt-modal">
+        <div class="modal-header">
+          <h5 class="modal-title vt-card-title mb-0" id="vtCadastroModalLabel">Novo Cadastro — Visual Tec</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="vtCadastroForm" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="vtNomeCompleto" class="form-label vt-label">Nome completo</label>
+              <input
+                type="text"
+                class="form-control vt-input"
+                id="vtNomeCompleto"
+                placeholder="Ex: Ana Paula Souza"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="vtEmailCadastro" class="form-label vt-label">E-mail corporativo</label>
+              <input
+                type="email"
+                class="form-control vt-input"
+                id="vtEmailCadastro"
+                placeholder="ana.souza@visualtec.com.br"
+                required
+              />
+            </div>
+            <div class="mb-0">
+              <label for="vtPerfilAcesso" class="form-label vt-label">Perfil de acesso</label>
+              <select class="form-select vt-input" id="vtPerfilAcesso" required>
+                <option value="" selected disabled>Selecione um perfil</option>
+                <option value="Operador">Operador</option>
+                <option value="Supervisor">Supervisor</option>
+                <option value="Gestor">Gestor</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn vt-btn-primary">Salvar Cadastro</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Rápido: Recuperação de Senha -->
+  <div
+    class="modal fade"
+    id="vtRecuperarSenhaModal"
+    tabindex="-1"
+    aria-labelledby="vtRecuperarSenhaModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content vt-modal">
+        <div class="modal-header">
+          <h5 class="modal-title vt-card-title mb-0" id="vtRecuperarSenhaModalLabel">Recuperação de Senha</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="vtRecuperarSenhaForm" novalidate>
+          <div class="modal-body">
+            <p class="vt-card-text mb-3">
+              Informe o e-mail do usuário para enviar o link de redefinição de senha.
+            </p>
+            <div class="mb-0">
+              <label for="vtEmailRecuperacao" class="form-label vt-label">E-mail cadastrado</label>
+              <input
+                type="email"
+                class="form-control vt-input"
+                id="vtEmailRecuperacao"
+                placeholder="usuario@visualtec.com.br"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn vt-btn-primary">Enviar Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div class="position-fixed bottom-0 end-0 p-3 vt-toast-wrapper">
+    <div
+      id="vtFeedbackToast"
+      class="toast align-items-center vt-toast border-0"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body" id="vtToastMessage">Ação executada com sucesso.</div>
+        <button
+          type="button"
+          class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast"
+          aria-label="Fechar"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.0.2 Bundle JS (inclui Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- JavaScript Externo do Projeto -->
+  <script src="js/script.js"></script>
+</body>
+</html>
