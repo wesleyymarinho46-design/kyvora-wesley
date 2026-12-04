@@ -1,0 +1,248 @@
+:root {
+    /* Cores Principais */
+    --bg-primary: #1B2A3E;
+    --brand-primary: #22364E;
+    --brand-hover: #162436;
+    --accent-link: #1D63B8;
+  
+    /* Superfícies e Bordas */
+    --surface-card: #FFFFFF;
+    --border-input: #D9D9D9;
+    --border-focus: #1D63B8;
+  
+    /* Tipografia */
+    --text-heading: #22364E;
+    --text-label: #333333;
+    --text-placeholder: #8C8C8C;
+    --text-on-dark: #FFFFFF;
+  
+    /* Sombras */
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Base e Fundo do Sistema */
+  body.vt-body {
+    background-color: var(--bg-primary);
+    color: var(--text-label);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+  }
+  
+  .vt-main {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  
+  /* Navbar Padrão Visual Tec */
+  .vt-navbar {
+    background-color: var(--brand-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .vt-brand {
+    color: var(--text-on-dark);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  
+  .vt-brand:hover,
+  .vt-brand:focus {
+    color: var(--text-on-dark);
+  }
+  
+  .vt-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background-color: var(--accent-link);
+    color: var(--text-on-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  
+  .vt-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  
+  .vt-navbar .nav-link:hover,
+  .vt-navbar .nav-link:focus {
+    color: var(--text-on-dark);
+    background-color: var(--brand-hover);
+  }
+  
+  .vt-navbar .nav-link.active {
+    color: var(--text-on-dark);
+    background-color: rgba(29, 99, 184, 0.28);
+  }
+  
+  .vt-user-badge {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.875rem;
+  }
+  
+  .vt-btn-outline {
+    color: var(--text-on-dark);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: transparent;
+  }
+  
+  .vt-btn-outline:hover,
+  .vt-btn-outline:focus {
+    color: var(--text-on-dark);
+    background-color: var(--brand-hover);
+    border-color: var(--accent-link);
+    box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.25);
+  }
+  
+  /* Cabeçalho da Página */
+  .vt-page-title {
+    color: var(--text-on-dark);
+    font-size: 1.65rem;
+    font-weight: 700;
+  }
+  
+  .vt-page-subtitle {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.95rem;
+  }
+  
+  /* Botões de Filtro de Período */
+  .vt-filter-btn {
+    background-color: var(--brand-primary);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  
+  .vt-filter-btn:hover,
+  .vt-filter-btn:focus {
+    background-color: var(--brand-hover);
+    color: var(--text-on-dark);
+    border-color: var(--border-focus);
+  }
+  
+  .vt-filter-btn.active {
+    background-color: var(--accent-link);
+    color: var(--text-on-dark);
+    border-color: var(--accent-link);
+  }
+  
+  /* Cards de KPI */
+  .vt-kpi-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .vt-kpi-label {
+    color: var(--text-label);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  
+  .vt-kpi-value {
+    color: var(--text-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  
+  .vt-kpi-meta {
+    color: var(--text-placeholder);
+    font-size: 0.8125rem;
+  }
+  
+  .vt-kpi-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+  
+  .vt-kpi-badge--positive {
+    color: var(--accent-link);
+    background-color: rgba(29, 99, 184, 0.12);
+  }
+  
+  .vt-kpi-badge--neutral {
+    color: var(--brand-primary);
+    background-color: rgba(34, 54, 78, 0.1);
+  }
+  
+  /* Cards de Gráficos */
+  .vt-chart-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .vt-card-header {
+    background-color: var(--surface-card);
+    border-bottom: 1px solid var(--border-input);
+    padding: 0.9rem 1.25rem;
+  }
+  
+  .vt-chart-title {
+    color: var(--text-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  
+  .vt-chart-subtitle {
+    color: var(--text-placeholder);
+    font-size: 0.8125rem;
+  }
+  
+  .vt-chart-tag {
+    color: var(--accent-link);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-input);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+  
+  .vt-chart-slot {
+    min-height: 310px;
+    display: flex;
+    align-items: stretch;
+  }
+  
+  .vt-chart-placeholder {
+    width: 100%;
+    border: 2px dashed var(--border-input);
+    border-radius: 6px;
+    background-color: #FAFAFB;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  
+  .vt-placeholder-title {
+    color: var(--text-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .vt-placeholder-text {
+    color: var(--text-placeholder);
+    font-size: 0.85rem;
+  }
+  
+  .vt-placeholder-text code {
+    color: var(--accent-link);
+  }

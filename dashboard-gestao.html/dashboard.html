@@ -1,0 +1,211 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Tec — Dashboard de Gestão</title>
+
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  />
+
+  <!-- Estilo externo do sistema -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="vt-body">
+
+  <!-- Navbar Padrão Visual Tec -->
+  <nav class="navbar navbar-expand-lg navbar-dark vt-navbar sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand vt-brand d-flex align-items-center" href="dashboard-gestao.html">
+        <span class="vt-brand-mark me-2" aria-hidden="true">VT</span>
+        <span>Visual Tec</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#vtNavbarContent"
+        aria-controls="vtNavbarContent"
+        aria-expanded="false"
+        aria-label="Alternar navegação"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="vtNavbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="dashboard-gestao.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#ordens-servico">Ordens de Serviço</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#clientes">Clientes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#relatorios">Relatórios</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center vt-nav-actions">
+          <span class="vt-user-badge me-3 d-none d-md-inline">Gestão Operacional</span>
+          <button type="button" class="btn btn-sm vt-btn-outline" id="btnAtualizarPainel">
+            Atualizar dados
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container-fluid py-4 px-3 px-lg-4 vt-main">
+
+    <!-- Cabeçalho da Tela -->
+    <div class="row align-items-center mb-4">
+      <div class="col-12 col-md-7">
+        <h1 class="vt-page-title mb-1">Dashboard de Gestão</h1>
+        <p class="vt-page-subtitle mb-0">Visão consolidada dos indicadores operacionais e financeiros.</p>
+      </div>
+      <div class="col-12 col-md-5 mt-3 mt-md-0 text-md-end">
+        <div class="btn-group" role="group" aria-label="Filtro de período">
+          <button type="button" class="btn btn-sm vt-filter-btn active" data-period="7d">7 dias</button>
+          <button type="button" class="btn btn-sm vt-filter-btn" data-period="30d">30 dias</button>
+          <button type="button" class="btn btn-sm vt-filter-btn" data-period="90d">90 dias</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid com 4 Cards de KPI -->
+    <section aria-label="Indicadores principais (KPIs)" class="mb-4">
+      <div class="row g-3">
+        <!-- KPI 1 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card vt-kpi-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="vt-kpi-label">Receita Mensal</span>
+                <span class="vt-kpi-badge vt-kpi-badge--positive" id="kpi1Trend">+12,4%</span>
+              </div>
+              <div class="vt-kpi-value" id="kpi1Value">R$ 148.920</div>
+              <p class="vt-kpi-meta mb-0" id="kpi1Meta">Meta mensal: R$ 135.000</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card vt-kpi-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="vt-kpi-label">Chamados em Aberto</span>
+                <span class="vt-kpi-badge vt-kpi-badge--neutral" id="kpi2Trend">-4,1%</span>
+              </div>
+              <div class="vt-kpi-value" id="kpi2Value">38</div>
+              <p class="vt-kpi-meta mb-0" id="kpi2Meta">9 críticos aguardando triagem</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card vt-kpi-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="vt-kpi-label">SLA Cumprido</span>
+                <span class="vt-kpi-badge vt-kpi-badge--positive" id="kpi3Trend">+2,8%</span>
+              </div>
+              <div class="vt-kpi-value" id="kpi3Value">94,6%</div>
+              <p class="vt-kpi-meta mb-0" id="kpi3Meta">Alvo acordado: 92,0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card vt-kpi-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="vt-kpi-label">Contratos Ativos</span>
+                <span class="vt-kpi-badge vt-kpi-badge--positive" id="kpi4Trend">+6</span>
+              </div>
+              <div class="vt-kpi-value" id="kpi4Value">214</div>
+              <p class="vt-kpi-meta mb-0" id="kpi4Meta">18 renovações neste mês</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço para 2 Gráficos -->
+    <section aria-label="Gráficos gerenciais">
+      <div class="row g-3">
+        <!-- Gráfico 1 -->
+        <div class="col-12 col-lg-7">
+          <div class="card vt-chart-card h-100">
+            <div class="card-header vt-card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h2 class="vt-chart-title mb-0">Evolução de Receita e Atendimentos</h2>
+                <small class="vt-chart-subtitle">Comparativo por período selecionado</small>
+              </div>
+              <span class="vt-chart-tag">Gráfico 01</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <!-- Contêiner pronto para biblioteca de gráficos (Chart.js, ApexCharts, ECharts etc.) -->
+              <div class="vt-chart-slot flex-grow-1" id="graficoReceitaContainer" data-chart-slot="receita">
+                <div class="vt-chart-placeholder" id="graficoReceitaPlaceholder">
+                  <div class="vt-placeholder-title">Área reservada para Gráfico 1</div>
+                  <p class="vt-placeholder-text mb-0">
+                    Alvo de renderização: <code>#graficoReceitaContainer</code>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico 2 -->
+        <div class="col-12 col-lg-5">
+          <div class="card vt-chart-card h-100">
+            <div class="card-header vt-card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h2 class="vt-chart-title mb-0">Distribuição por Status Operacional</h2>
+                <small class="vt-chart-subtitle">Proporção de demandas no período</small>
+              </div>
+              <span class="vt-chart-tag">Gráfico 02</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <!-- Contêiner pronto para biblioteca de gráficos -->
+              <div class="vt-chart-slot flex-grow-1" id="graficoStatusContainer" data-chart-slot="status">
+                <div class="vt-chart-placeholder" id="graficoStatusPlaceholder">
+                  <div class="vt-placeholder-title">Área reservada para Gráfico 2</div>
+                  <p class="vt-placeholder-text mb-0">
+                    Alvo de renderização: <code>#graficoStatusContainer</code>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bootstrap 5.0.2 Bundle JS (inclui Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Script externo do sistema -->
+  <script src="js/script.js"></script>
+</body>
+</html>
